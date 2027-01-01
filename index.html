@@ -289,7 +289,7 @@
     // -------------------------------------------------------------
     // 🌐 跨專案網址設定 (請務必將 YOUR_GITHUB_USERNAME 改為您的 GitHub 帳號)
     // -------------------------------------------------------------
-    const GITHUB_USER = "KHsLo";
+    const GITHUB_USER = "YOUR_GITHUB_USERNAME";
     const DAILY_BASE_URL = `https://${GITHUB_USER}.github.io/my-charts/daily`;
     const WEEKLY_BASE_URL = `https://${GITHUB_USER}.github.io/my-charts-weekly`;
 
@@ -486,6 +486,21 @@
     document.getElementById("searchInput").addEventListener("keypress", function(event) {
         if (event.key === "Enter") {
             searchPhoto('daily');
+        }
+    });
+
+    // ★ 新增：支援網址參數自動開圖，例如 ?code=2330&type=daily 或 ?code=2330&type=weekly
+    window.addEventListener("DOMContentLoaded", function() {
+        const params = new URLSearchParams(window.location.search);
+        const codeParam = params.get("code");
+        const typeParam = params.get("type") === "weekly" ? "weekly" : "daily";
+        if (codeParam) {
+            const clean = codeParam.replace(/\.(TW|TWO)$/i, "").replace(/\D/g, "");
+            if (clean) {
+                const targetCode = clean.padStart(4, "0");
+                document.getElementById("searchInput").value = targetCode;
+                displayImage(targetCode, typeParam, `代碼 ${targetCode}`);
+            }
         }
     });
 </script>
