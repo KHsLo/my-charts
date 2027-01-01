@@ -374,8 +374,10 @@
 
         const folder = (type === 'weekly') ? 'weekly' : 'daily';
         const typeText = (type === 'weekly') ? '週圖' : '日圖';
-        
-        const imgUrl = `./${folder}/${code}.png`;
+
+        const imgUrl = (type === 'weekly')
+            ? `https://khslo.github.io/my-charts-weekly/${code}.png`
+            : `./daily/${code}.png`;
 
         chartTag.innerText = `${compName} (${code}) - ${typeText}`;
         resultImg.src = imgUrl;
